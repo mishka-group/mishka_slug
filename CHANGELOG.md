@@ -1,3 +1,7 @@
+# Changelog for MishkaSlug 0.0.4
+
+- Inside Mishka CMS, MishkaSlug needs no Gettext config: with no `:gettext_backend` of its own it translates through `MishkaCmsCore.Gettext` once the site names its catalog with `config :mishka_cms_core, :gettext_backend`, and through `MishkaSlug.Gettext` otherwise (`MishkaSlug.Messages.backend_for/2`). Its own `:gettext_backend` still wins
+
 # Changelog for MishkaSlug 0.0.3
 
 - `guarded_struct` needs `~> 0.1.10`, and the lock is on the newest Hex releases: `ex_doc` 0.40.5 and `rewrite` 1.3.1 (dev only)
