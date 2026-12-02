@@ -14,11 +14,35 @@ defmodule MishkaSlug.Messages do
   use Gettext, backend: MishkaSlug.Gettext
 
   @doc """
-  Returns the Gettext backend in use: the `:gettext_backend` of the `:mishka_slug` application
-  config, or `MishkaSlug.Gettext`.
+  Returns the Gettext backend in use, picked by `backend_for/2`: the `:gettext_backend` of the
+  `:mishka_slug` application config; else, inside Mishka CMS, `MishkaCmsCore.Gettext` once the site
+  names its catalog with `config :mishka_cms_core, :gettext_backend`; else `MishkaSlug.Gettext`.
   """
   @spec gettext_backend() :: module()
-  def gettext_backend, do: Application.get_env(:mishka_slug, :gettext_backend, MishkaSlug.Gettext)
+  def gettext_backend do
+    backend_for(
+      Application.get_env(:mishka_slug, :gettext_backend),
+      Application.get_env(:mishka_cms_core, :gettext_backend)
+    )
+  end
+
+  @doc """
+  Picks the backend from this library's own `:gettext_backend` and the site catalog Mishka CMS
+  names, so a Mishka CMS site configures nothing for it.
+
+      iex> MishkaSlug.Messages.backend_for(MyApp.Gettext, MySite.Gettext)
+      MyApp.Gettext
+
+      iex> MishkaSlug.Messages.backend_for(nil, MySite.Gettext)
+      MishkaCmsCore.Gettext
+
+      iex> MishkaSlug.Messages.backend_for(nil, nil)
+      MishkaSlug.Gettext
+  """
+  @spec backend_for(module() | nil, module() | nil) :: module()
+  def backend_for(nil, nil), do: MishkaSlug.Gettext
+  def backend_for(nil, _site), do: MishkaCmsCore.Gettext
+  def backend_for(own, _site), do: own
 
   @doc """
   Returns the message for a `MishkaSlug.slugify/2` error reason.
