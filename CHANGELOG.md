@@ -1,3 +1,9 @@
+# Changelog for MishkaSlug 0.0.5
+
+- Every requirement in `mix.exs` names the newest Hex release, and the lock is on them: `ash` 3.42.0, `guarded_struct` 0.1.12, `gettext` 1.1.0, `ex_dna` 1.6.0 (dev and test), `spark` 2.7.12, `yaml_elixir` 2.13.1 and `decimal` 3.2.1
+- The lock leaves `mint` 1.11.0 for 1.12.1, which closes six security advisories (EEF-CVE-2026-134902, -140329, -142018, -143856, -144881 and -144982) that `mix hex.audit` raised through the optional Ash's HTTP client; `mix hex.audit` is clean now
+- The optional Ash needs 3.42.0 or newer
+
 # Changelog for MishkaSlug 0.0.4
 
 - Inside Mishka CMS, MishkaSlug needs no Gettext config: with no `:gettext_backend` of its own it translates through `MishkaCmsCore.Gettext` once the site names its catalog with `config :mishka_cms_core, :gettext_backend`, and through `MishkaSlug.Gettext` otherwise (`MishkaSlug.Messages.backend_for/2`). Its own `:gettext_backend` still wins

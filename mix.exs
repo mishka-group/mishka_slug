@@ -5,7 +5,7 @@
 defmodule MishkaSlug.MixProject do
   use Mix.Project
 
-  @version "0.0.4"
+  @version "0.0.5"
   @source_url "https://github.com/mishka-group/mishka_slug"
 
   def project do
@@ -44,24 +44,24 @@ defmodule MishkaSlug.MixProject do
 
   defp deps do
     [
-      {:guarded_struct, "~> 0.1.11"},
-      {:gettext, "~> 1.0"},
+      {:guarded_struct, "~> 0.1.12"},
+      {:gettext, "~> 1.1 and >= 1.1.0"},
       # Only for `MishkaSlug.Change` and `MishkaSlug.Ash`, which are compiled when the host has Ash.
-      {:ash, "~> 3.39 and >= 3.39.1", optional: true},
+      {:ash, "~> 3.42 and >= 3.42.0", optional: true},
       # The property tests use it, and Ash needs it in every env, so it cannot be `only: [:dev, :test]`.
       # Optional: a host without Ash does not fetch it.
-      {:stream_data, "~> 1.4", optional: true},
-      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:sobelow, "~> 0.18", only: [:dev, :test], runtime: false},
-      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
-      {:jump_credo_checks, "~> 0.7", only: [:dev, :test], runtime: false},
-      {:ex_slop, "~> 0.4", only: [:dev, :test], runtime: false},
-      {:ex_dna, "~> 1.5", only: [:dev, :test], runtime: false},
-      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
+      {:stream_data, "~> 1.4 and >= 1.4.0", optional: true},
+      {:credo, "~> 1.7 and >= 1.7.19", only: [:dev, :test], runtime: false},
+      {:sobelow, "~> 0.19.0", only: [:dev, :test], runtime: false},
+      {:mix_audit, "~> 2.1 and >= 2.1.5", only: [:dev, :test], runtime: false},
+      {:jump_credo_checks, "~> 0.7.1", only: [:dev, :test], runtime: false},
+      {:ex_slop, "~> 0.4.5", only: [:dev, :test], runtime: false},
+      {:ex_dna, "~> 1.6 and >= 1.6.0", only: [:dev, :test], runtime: false},
+      {:dialyxir, "~> 1.4 and >= 1.4.9", only: [:dev, :test], runtime: false},
       # `mix hex.publish` builds the docs with it.
       # `mix test` runs `usage_rules.sync` in a temporary project with it (see `sync_integration`).
-      {:usage_rules, "~> 1.2", only: :test},
-      {:ex_doc, "~> 0.40", only: :dev, runtime: false}
+      {:usage_rules, "~> 1.3 and >= 1.3.1", only: :test},
+      {:ex_doc, "~> 0.40.5", only: :dev, runtime: false}
     ]
   end
 
