@@ -44,7 +44,7 @@ defmodule MishkaSlug.MixProject do
 
   defp deps do
     [
-      {:guarded_struct, "~> 0.1.11"},
+      {:guarded_struct, "~> 0.1.12"},
       {:gettext, "~> 1.0"},
       # Only for `MishkaSlug.Change` and `MishkaSlug.Ash`, which are compiled when the host has Ash.
       {:ash, "~> 3.39 and >= 3.39.1", optional: true},
