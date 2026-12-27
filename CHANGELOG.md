@@ -1,3 +1,7 @@
+# Changelog for MishkaSlug 0.0.6
+
+- The optional Ash needs 3.43.0 or newer, with its safety fixes
+
 # Changelog for MishkaSlug 0.0.5
 
 - Every requirement in `mix.exs` names the newest Hex release, and the lock is on them: `ash` 3.42.0, `guarded_struct` 0.1.12, `gettext` 1.1.0, `ex_dna` 1.6.0 (dev and test), `spark` 2.7.12, `yaml_elixir` 2.13.1 and `decimal` 3.2.1

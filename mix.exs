@@ -47,7 +47,7 @@ defmodule MishkaSlug.MixProject do
       {:guarded_struct, "~> 0.1.12"},
       {:gettext, "~> 1.1"},
       # Only for `MishkaSlug.Change` and `MishkaSlug.Ash`, which are compiled when the host has Ash.
-      {:ash, "~> 3.42", optional: true},
+      {:ash, "~> 3.43", optional: true},
       # The property tests use it, and Ash needs it in every env, so it cannot be `only: [:dev, :test]`.
       # Optional: a host without Ash does not fetch it.
       {:stream_data, "~> 1.4", optional: true},
@@ -65,11 +65,11 @@ defmodule MishkaSlug.MixProject do
     ]
   end
 
-  defp description() do
+  defp description do
     "URL slugs that keep the original script (Persian, Arabic, Hebrew, Chinese, Japanese, Russian, Hindi, Thai and more), with invisible characters, bidi tricks and mixed-script words taken out, and an Ash change for Mishka CMS."
   end
 
-  defp package() do
+  defp package do
     [
       licenses: ["Apache-2.0"],
       maintainers: ["Shahryar Tavakkoli"],
@@ -85,7 +85,7 @@ defmodule MishkaSlug.MixProject do
     ]
   end
 
-  defp aliases() do
+  defp aliases do
     [
       ci: [
         # First: after `compile` Mix has pruned its code path and the Hex archive's task is gone.
